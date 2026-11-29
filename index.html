@@ -207,6 +207,7 @@ h1 .hl{color:var(--orange)}
 .mid{grid-template-columns:auto minmax(0,1fr)}.mid .intro{grid-column:2;grid-row:1}
 .me{grid-column:1;grid-row:1;width:clamp(210px,17vw,280px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--line2)}
 @media (max-width:900px){.mid{grid-template-columns:1fr}.mid .intro{grid-column:1;grid-row:2}.me{width:min(56vw,220px);margin-bottom:24px}}
+.intro .links{margin-top:clamp(22px,3.4vh,36px)}
 </style>
 </head>
 <body>
@@ -222,6 +223,11 @@ h1 .hl{color:var(--orange)}
     <p class="lead">Staff ML/AI engineer with over 10 years in data science and ML, from NLP and computer vision to LLM applications (RAG, multi-agent systems).</p>
     <p class="lead">My focus is evaluation and reliability: what our measurements of ML systems actually establish, calibration, uncertainty estimation and knowing when a model should abstain.</p>
     <p class="lead">I am preparing a move into AI safety, with evaluations as my entry point.</p>
+    <nav class="links" aria-label="Contact">
+      <a href="https://github.com/chadlis">GitHub<i>↗</i></a>
+      <a href="https://www.linkedin.com/in/salahchadli/">LinkedIn<i>↗</i></a>
+      <a href="mailto:salah.chadli@gmail.com">Email<i>↗</i></a>
+    </nav>
     </div>
   </div>
 
@@ -252,11 +258,6 @@ h1 .hl{color:var(--orange)}
   </div>
 </section>
   <div class="foot">
-    <nav class="links" aria-label="Contact">
-      <a href="https://github.com/chadlis">GitHub<i>↗</i></a>
-      <a href="https://www.linkedin.com/in/salahchadli/">LinkedIn<i>↗</i></a>
-      <a href="mailto:salah.chadli@gmail.com">Email<i>↗</i></a>
-    </nav>
     <div class="mode"><div class="tmode" role="radiogroup" aria-label="Color theme"><button role="radio" data-v="light" title="Light" aria-label="Light">☀</button><button role="radio" data-v="dark" title="Dark" aria-label="Dark">☾</button></div></div>
   </div>
 </main>

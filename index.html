@@ -204,7 +204,7 @@ h1 .hl{color:var(--orange)}
 .col .when{align-self:end}
 @media (max-width:900px){.split{grid-template-rows:none}.col+.col{margin-top:40px}}
 .foot{align-items:center}.foot .mode{margin:0 0 6px auto}
-.mid{grid-template-columns:auto minmax(0,1fr)}.mid .intro{grid-column:2;grid-row:1}
+.mid{grid-template-columns:auto minmax(0,1fr);align-items:start}.mid .intro{grid-column:2;grid-row:1}
 .me{grid-column:1;grid-row:1;width:clamp(210px,17vw,280px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--line2)}
 @media (max-width:900px){.mid{grid-template-columns:1fr}.mid .intro{grid-column:1;grid-row:2}.me{width:min(56vw,220px);margin-bottom:24px}}
 .intro .links{margin-top:clamp(22px,3.4vh,36px)}
@@ -272,6 +272,15 @@ h1 .hl{color:var(--orange)}
  function apply(){var m=cur;d.setAttribute("data-mode",m);d.setAttribute("data-theme",m);bs.forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.v===cur));});}
  bs.forEach(function(b){b.onclick=function(){cur=b.dataset.v;try{localStorage.setItem(K,cur);}catch(e){}apply();};});
  apply();
+})();</script>
+<script>(function(){
+ /* Fit the portrait between the cap line of the name and the baseline of the contact links */
+ var img=document.querySelector(".me"),h1=document.querySelector(".intro h1"),lk=document.querySelector(".intro .links a"),cv=document.createElement("canvas").getContext("2d");
+ function m(el,ch){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;cv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var t=cv.measureText(ch),A=t.fontBoundingBoxAscent,D=t.fontBoundingBoxDescent;return {cap:(lh-A-D)/2+A-t.actualBoundingBoxAscent,base:(lh-A-D)/2+A};}
+ function fit(){img.style.height=img.style.width=img.style.marginTop="";if(matchMedia("(max-width:900px)").matches)return;
+  var a=m(h1,"S"),b=m(lk,"G"),top=h1.getBoundingClientRect().top+a.cap,bot=lk.getBoundingClientRect().top+parseFloat(getComputedStyle(lk).paddingTop||0)+b.base,base=img.parentNode.getBoundingClientRect().top+parseFloat(getComputedStyle(img.parentNode).paddingTop);
+  var h=Math.round(bot-top);if(h<120)return;img.style.marginTop=Math.round(top-base)+"px";img.style.height=h+"px";img.style.width=Math.round(h*.8)+"px";}
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);addEventListener("resize",fit);
 })();</script>
 </body>
 </html>

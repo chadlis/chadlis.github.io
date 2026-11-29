@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.34' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23FBE0AE'/%3E%3Cstop offset='.5' stop-color='%23E8A857'/%3E%3Cstop offset='1' stop-color='%237e551f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230B0912'/%3E%3Ccircle cx='32' cy='32' r='17' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<script>(function(){var d=document.documentElement,p=null;try{p=localStorage.getItem("cc-theme")}catch(e){}var m=p==="dark"?"dark":"light";d.setAttribute("data-mode",m);d.setAttribute("data-theme",m);})();</script>
+<script>(function(){var d=document.documentElement,p=null;try{p=localStorage.getItem("cc-theme")}catch(e){}var m=p==="dark"?"dark":"light";d.setAttribute("data-mode",m);d.setAttribute("data-theme",m);d.classList.add("js");})();</script>
 <style>
 :root{--void:#0B0912;--void2:#171320;--text:#F1EADD;--text2:#EDE6D8;--soft:#B9AEC4;--faint:#7E7690;--line:rgba(241,234,221,.14);--line2:rgba(241,234,221,.30);
 --champagne:#E1C48C;--orange:#F2681E;--magenta:#EC4C8C;--warmtag:#F7A16A;--cooltag:#F187B4;
@@ -208,6 +208,8 @@ h1 .hl{color:var(--orange)}
 .me{grid-column:1;grid-row:1;width:clamp(210px,17vw,280px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--line2)}
 @media (max-width:900px){.mid{grid-template-columns:1fr}.mid .intro{grid-column:1;grid-row:2}.me{width:min(56vw,220px);margin-bottom:24px}}
 .intro .links{margin-top:clamp(22px,3.4vh,36px)}
+/* Hide the portrait until the script has sized it, so it never jumps from large to small */
+@media (min-width:901px){.js .me{opacity:0;transition:opacity .5s ease}.js .me.fit{opacity:1}}
 </style>
 </head>
 <body>
@@ -279,10 +281,11 @@ h1 .hl{color:var(--orange)}
  function m(el,ch){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;cv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var t=cv.measureText(ch),A=t.fontBoundingBoxAscent,D=t.fontBoundingBoxDescent;return {cap:(lh-A-D)/2+A-t.actualBoundingBoxAscent,base:(lh-A-D)/2+A};}
  /* offsetTop ignores the entrance animations' transforms */
  function y(e){var t=0;while(e&&e!==document.body){t+=e.offsetTop;e=e.offsetParent;}return t;}
- function fit(){img.style.height=img.style.width=img.style.marginTop="";if(matchMedia("(max-width:900px)").matches)return;
+ function show(f){if(!f&&document.fonts&&document.fonts.status==="loading")return;img.classList.add("fit");}
+ function fit(){img.style.height=img.style.width=img.style.marginTop="";if(matchMedia("(max-width:900px)").matches)return show();
   var a=m(h1,"S"),b=m(lk,"G"),top=y(h1)+a.cap,bot=y(lk)+parseFloat(getComputedStyle(lk).paddingTop||0)+b.base,base=y(img);
-  var h=Math.round(bot-top);if(h<120)return;img.style.marginTop=Math.round(top-base)+"px";img.style.height=h+"px";img.style.width=Math.round(h*.8)+"px";}
- (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);addEventListener("resize",fit);
+  var h=Math.round(bot-top);if(h<120)return show();img.style.marginTop=Math.round(top-base)+"px";img.style.height=h+"px";img.style.width=Math.round(h*.8)+"px";show();}
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);setTimeout(function(){show(1)},2500);addEventListener("resize",fit);if(document.fonts)document.fonts.addEventListener("loadingdone",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(h1.parentNode);
 })();</script>
 </body>
 </html>

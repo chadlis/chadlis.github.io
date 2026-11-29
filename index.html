@@ -246,14 +246,15 @@ h1 .hl{color:var(--orange)}
 .skills dd{margin:0 0 14px;font-size:14.5px}
 .langs{text-align:left!important}
 @media (max-width:900px){.cv{grid-template-columns:1fr}.cv-side .sub:first-child{margin-top:8px}}
-@media (max-width:560px){.jh{grid-template-columns:1fr}.cv .dt{margin-top:3px}.job{padding-left:20px}}
+@media (max-width:560px){.jh{grid-template-columns:1fr}.cv .dt{margin-top:3px}.job{padding-left:20px}.cv .sub{padding-left:20px}}
 @media print{.tabs,.split,.foot,.corner{display:none!important}.cv{display:grid!important;animation:none}}
 
 /* resume: one site colour per section */
 .g-exp{--acc:var(--orange)}.g-teach{--acc:var(--magenta)}.g-edu{--acc:var(--proj)}.g-skills,.g-lang{--acc:var(--champagne)}
 .grp{--acc-line:color-mix(in srgb,var(--acc) 35%,transparent)}
 .cv-side .grp+.grp{margin-top:40px}
-.cv .sub::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
+.cv .sub{position:relative;padding-left:24px}
+.cv .sub::before{content:"";position:absolute;left:-3px;top:50%;width:7px;height:7px;background:var(--acc);transform:translateY(-50%) rotate(45deg)}
 .skills dt{color:var(--text2)}
 .cv ul.dash{margin:4px 0 0;padding-left:16px;list-style:"– "}
 .cv ul.dash li{margin-bottom:2px}

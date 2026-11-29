@@ -130,7 +130,7 @@ figcaption b{color:var(--soft);font-weight:500}
 
 /* ---------- margin notes ---------- */
 .ref{font:500 .62em/1 var(--mono);color:var(--accent);vertical-align:super;cursor:pointer;padding:0 1px}
-.sn+.ref::before{content:",";color:var(--faint);margin-right:1px}
+.ref.after-ref::before{content:",";color:var(--faint);margin-right:1px}
 .tog{display:none}
 .sn{float:right;clear:right;width:250px;margin:4px -306px 18px 0;font-size:13px;line-height:1.55;color:var(--faint);position:relative}
 .sn>b{font:500 11px/1 var(--mono);color:var(--accent);margin-right:6px}
@@ -199,6 +199,11 @@ article{font-weight:300;font-size:16.5px;line-height:1.7}
  .scroll{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
  .scroll.end{mask-image:none;-webkit-mask-image:none}
 }
+/* headings scaled down to match the home page */
+h1.long{font-size:clamp(26px,2.6vw,38px);max-width:30ch}
+h2{font-size:clamp(22px,1.9vw,27px)}
+h3{font-size:clamp(18px,1.5vw,21px)}
+.subtitle{font-size:clamp(16px,1.35vw,19px)}
 </style>
 
 <style>
@@ -414,6 +419,8 @@ blockquote::before{content:"“"}blockquote::after{content:""}
  apply();
 })();</script>
 <script>(function(){
+ /* A comma between two note numbers only when they really follow each other (no text in between) */
+ document.querySelectorAll('label.ref').forEach(function(l){var p=l.previousSibling;if(p&&p.nodeType===1&&p.classList.contains('sn'))l.classList.add('after-ref');});
  /* Sidenotes on small screens: Enter or Space on the number opens and closes the note */
  document.querySelectorAll('label.ref').forEach(function(l){var cb=document.getElementById(l.htmlFor);if(!cb)return;
   l.setAttribute('role','button');l.setAttribute('aria-expanded','false');

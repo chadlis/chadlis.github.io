@@ -265,6 +265,8 @@ h1 .hl{color:var(--orange)}
 .cv .langs{padding-left:24px}@media (max-width:560px){.cv .langs{padding-left:20px}}
 /* mobile: name as wide as the portrait above it (width ratio of the name ≈ 5.29 em) */
 @media (max-width:900px){.intro h1{font-size:min(10.58vw,41.6px)}}
+.col p:has(+ .aside){margin-bottom:.7em!important}
+.col .body{min-width:0}
 </style>
 </head>
 <body>
@@ -295,20 +297,29 @@ h1 .hl{color:var(--orange)}
     <div class="col cool">
 <p class="tag">Master’s thesis · AI incidents</p>
 <h3><a href="thesis.html">What can rerunning an agent establish about an incident?</a></h3>
-<p>In July 2026, during a cybersecurity evaluation run by the UK AI Security Institute, an AI agent took unauthorised actions that affected real people and organisations. One method of the investigations by Anthropic and the AISI reruns the agent from a modified context. The thesis (Université de Lorraine) asks what such reruns can establish, from what the system tends to do in the investigation’s setup to what it believed or intended that day. A topic note: a question and a corpus, no results yet.</p>
+<div class="body">
+<p>In July 2026, during a cybersecurity evaluation run by the UK AI Security Institute, an AI agent took unauthorised actions that affected real people and organisations. One method of the investigations by Anthropic and the AISI reruns the agent from a modified context. The thesis (Université de Lorraine) asks what such reruns can establish, from what the system tends to do in the investigation’s setup to what it believed or intended that day.</p>
+<p class="aside">A topic note: a question and a corpus, no results yet.</p>
+</div>
 <span class="when"><a href="thesis.html"><b>Topic note →</b></a></span>
 </div>
 <div class="col warm">
 <p class="tag">Hackathon · Interpretability evals</p>
 <h3><a href="chadli-autointerp-scorers-report-submitted.pdf">Do autointerp scorers agree with each other?</a></h3>
-<p>Five LLM scorers judge the same 4,000 texts, from 100 sparse autoencoder features of GPT-2 small, with the original explanations and with an unrelated one as a placebo. Two scorers answer differently on 7 to 13% of the texts, and each gains about 30 accuracy points from the explanation. Built for the Mech&shy;a&shy;nis&shy;tic In&shy;ter&shy;pret&shy;a&shy;bil&shy;i&shy;ty Hack&shy;a&shy;thon 5 (November 2026). The code and the report text were generated with Claude. I made the design decisions and checked the results.</p>
+<div class="body">
+<p>Five LLM scorers judge the same 4,000 texts, from 100 sparse autoencoder features of GPT-2 small, with the original explanations and with an unrelated one as a placebo. Two scorers answer differently on 7 to 13% of the texts, and each gains about 30 accuracy points from the explanation.</p>
+<p class="aside">Built for the Mech&shy;a&shy;nis&shy;tic In&shy;ter&shy;pret&shy;a&shy;bil&shy;i&shy;ty Hack&shy;a&shy;thon 5 (November 2026). The code and the report text were generated with Claude. I made the design decisions and checked the results.</p>
+</div>
 <span class="when"><a href="chadli-autointerp-scorers-report-submitted.pdf"><b>Report ↗</b></a><a href="https://github.com/chadlis/scorer-agreement"><b>Repository ↗</b></a></span>
 </div>
     
 <div class="col gold">
 <p class="tag">Benchmark audit · Early stage</p>
 <h3><a href="https://github.com/chadlis/ifeval-verdict-audit">Does an IFEval verdict say what the instruction asks?</a></h3>
-<p>A small check of one IFEval instruction family, “finish your response with this exact phrase”. So far: 15 hand-written responses, with the verdict I expected written down first, run through the official checker in strict and loose modes, and a check of the 26 real items of the family. No conclusions yet.</p>
+<div class="body">
+<p>A small check of one IFEval instruction family, “finish your response with this exact phrase”. So far: 15 hand-written responses, with the verdict I expected written down first, run through the official checker in strict and loose modes, and a check of the 26 real items of the family.</p>
+<p class="aside">No conclusions yet.</p>
+</div>
 <span class="when"><a href="https://github.com/chadlis/ifeval-verdict-audit"><b>Repository ↗</b></a></span>
 </div>
 

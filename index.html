@@ -210,6 +210,44 @@ h1 .hl{color:var(--orange)}
 .intro .links{margin-top:clamp(22px,3.4vh,36px)}
 /* Hide the portrait until the script has sized it, so it never jumps from large to small */
 @media (min-width:901px){.js .me{opacity:0;transition:opacity .5s ease}.js .me.fit{opacity:1}}
+
+/* ---------- tabs: current work / resume ---------- */
+.tabs{display:flex!important;gap:clamp(22px,3vw,40px)}
+.tabs button{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--faint);padding-bottom:7px;position:relative;transition:color .25s}
+.tabs button:hover{color:var(--text2)}
+.tabs button[aria-selected="true"]{color:var(--text)}
+.tabs button::after{content:"";position:absolute;left:0;right:.34em;bottom:0;height:1px;background:var(--champagne);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.tabs button:focus-visible{outline:2px solid var(--champagne);outline-offset:4px;border-radius:2px}
+/* ---------- resume panel ---------- */
+.cv{--acc:var(--proj);--acc-line:color-mix(in srgb,var(--proj) 35%,transparent);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:start;font:300 15px/1.6 var(--sans);color:var(--soft);padding-bottom:clamp(40px,8vh,96px);animation:rise .5s var(--ease) both}
+.cv[hidden],.split[hidden]{display:none!important}
+.cv b{font-weight:400;color:var(--text2)}
+.cv .sub{font:400 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 20px}
+.cv-side .sub:not(:first-child){margin-top:40px}
+.cv p,.cv li,.cv dd{text-align:justify;hyphens:auto}
+.cv p{margin:0 0 8px}
+.job{position:relative;padding-left:24px;margin:0 0 26px;border-left:1px solid var(--acc-line)}
+.job::before{content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.job:last-child{margin-bottom:0}
+.jh{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+.cv h4{font:400 clamp(18px,1.45vw,20px)/1.3 var(--display);color:var(--text);margin:0}
+.cv .dt{font:400 11.5px/1.4 var(--mono);color:var(--faint);white-space:nowrap}
+.cv .org{font:400 14px/1.4 var(--sans);color:var(--acc);margin:3px 0 10px;text-align:left}
+.cv .org span{color:var(--faint);font-weight:300}
+.cv h5{font:400 14.5px/1.4 var(--sans);color:var(--text2);margin:12px 0 4px}
+.cv h5 span{font-weight:300;color:var(--faint)}
+.cv ul{margin:0 0 8px;padding-left:16px}
+.cv li{margin:0 0 4px;padding-left:4px}
+.cv li::marker{color:var(--faint);font-size:.8em}
+.cv-side .job p,.cv-side dd{font-size:14.5px;text-align:left;hyphens:manual}
+.skills{margin:0}
+.skills dt{font:400 14px/1.4 var(--sans);color:var(--text2);margin:0 0 2px}
+.skills dd{margin:0 0 14px;font-size:14.5px}
+.langs{text-align:left!important}
+@media (max-width:900px){.cv{grid-template-columns:1fr}.cv-side .sub:first-child{margin-top:8px}}
+@media (max-width:560px){.jh{grid-template-columns:1fr}.cv .dt{margin-top:3px}.job{padding-left:20px}}
+@media print{.tabs,.split,.foot,.corner{display:none!important}.cv{display:grid!important;animation:none}}
 </style>
 </head>
 <body>
@@ -226,7 +264,7 @@ h1 .hl{color:var(--orange)}
     <p class="lead">My focus is evaluation and reliability: what our measurements of ML systems actually establish, calibration, uncertainty estimation and knowing when a model should abstain.</p>
     <p class="lead">I am preparing a move into AI safety, with evaluations as my entry point.</p>
     <nav class="links" aria-label="Contact">
-      <a href="resume.html">Resume<i>→</i></a>
+      <a href="#resume" data-show="resume">Resume<i>↓</i></a>
       <a href="https://github.com/chadlis">GitHub<i>↗</i></a>
       <a href="https://www.linkedin.com/in/salahchadli/">LinkedIn<i>↗</i></a>
       <a href="mailto:salah.chadli@gmail.com">Email<i>↗</i></a>
@@ -236,8 +274,8 @@ h1 .hl{color:var(--orange)}
 
 
   <section class="work" aria-labelledby="w">
-  <span class="label" id="w">Current work</span>
-  <div class="split">
+  <div class="label tabs" role="tablist" aria-label="Show"><button type="button" role="tab" id="w" aria-selected="true" aria-controls="p-work" data-t="work">Current work</button><button type="button" role="tab" id="t-resume" aria-selected="false" aria-controls="p-resume" data-t="resume" tabindex="-1">Resume</button></div>
+  <div class="split" id="p-work" role="tabpanel" aria-labelledby="w">
     <a class="col cool" href="thesis.html">
 <p class="tag">Master’s thesis · Topic note</p>
 <h3>What can rerunning an agent establish about an incident?</h3>
@@ -258,6 +296,114 @@ h1 .hl{color:var(--orange)}
 <span class="when"><a href="https://github.com/chadlis/ifeval-verdict-audit"><b>Repository ↗</b></a></span>
 </div>
 
+  </div>
+  <div class="cv" id="p-resume" role="tabpanel" aria-labelledby="t-resume" hidden>
+  <div class="cv-main">
+  <h3 class="sub">Experience</h3>
+<div class="job">
+<div class="jh"><h4>Staff ML/AI Engineer</h4><span class="dt">Oct 2022 – Present</span></div>
+<p class="org">CHANEL <span>· Paris · freelance from Oct 2022, permanent since May 2024</span></p>
+<p>Accountable for the technical and methodological rigor of ML and GenAI projects across the AI/ML team.</p>
+<ul>
+<li>Design review and technical guidance, from problem framing and architecture to production (RAG, multi-agent systems).</li>
+<li>Define evaluation standards and quality gates for ML and LLM projects.</li>
+<li>Lead governance of AI coding assistants for data and ML teams.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><h4>Machine Learning Engineer</h4><span class="dt">Jun 2022 – Sep 2022</span></div>
+<p class="org">Independent <span>· Freelance</span></p>
+<h5>Royal DSM <span>· demand sensing</span></h5>
+<ul>
+<li>Automated tuning and benchmarking of statistical and ML models across ~8,000 products: +8% forecast accuracy.</li>
+<li>Added uncertainty estimation to support planning decisions.</li>
+<li>Defined the solution architecture with the global team; deployed with ML pipelines and CI/CD.</li>
+</ul>
+<h5>Allianz Trade <span>· ML platform</span></h5>
+<ul><li>Built FastAPI services for the group ML platform (model registry).</li></ul>
+</div>
+<div class="job">
+<div class="jh"><h4>Fractional CTO</h4><span class="dt">Jun 2021 – Mar 2024</span></div>
+<p class="org">eComya Shop <span>· Remote · part-time</span></p>
+<p>Moroccan e-commerce enablement platform: turnkey branded stores for merchants, connected to a supplier marketplace, warehousing and cash-on-delivery logistics.</p>
+<ul>
+<li>Designed the platform as a modular monolith.</li>
+<li>Led the build-vs-buy path: launched on PrestaShop for speed to market, then re-platformed to Medusa (headless, TypeScript) to serve many merchant storefronts from a single commerce backend.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><h4>ML Lead</h4><span class="dt">Mar 2021 – May 2022</span></div>
+<p class="org">AXA <span>· Paris · freelance</span></p>
+<h5>NLP email routing <span>· ~10k emails/day, CamemBERT, ONNX</span></h5>
+<ul>
+<li>Automation rate 44% → 60% at 94% accuracy.</li>
+<li>Selective classification with an abstention mechanism (adapted SelectiveNet), plus calibration, label-noise handling and uncertainty estimation.</li>
+<li>Improved the evaluation protocol with the PM, aligning metrics with production conditions and business objectives.</li>
+</ul>
+<h5>Other projects</h5>
+<ul>
+<li><b>Document recognition</b>: deep learning pipeline for classification, zoning and OCR.</li>
+<li><b>MLOps platform</b>: co-designed the ML platform on Azure ML / Azure DevOps.</li>
+</ul>
+<p>Supervised 2–3 engineers; reported to the Head of AI.</p>
+</div>
+<div class="job">
+<div class="jh"><h4>Senior ML Engineer</h4><span class="dt">Sep 2019 – Mar 2021</span></div>
+<p class="org">Quantmetry <span>· Paris</span></p>
+<ul>
+<li><b>EDF Renewables</b>: designed the AWS serverless architecture for wind-turbine sensor data ingestion and processing; deployed and monitored production pipelines.</li>
+<li><b>Suez</b>: detected and localized water-network anomalies from spatio-temporal sensor correlations; built exploration tools for domain experts.</li>
+<li><b>Real-time anomaly detection &amp; model drift</b>: streaming detection with Random Cut Forest (SageMaker, Kinesis, Lambda).</li>
+<li>Contributed to internal R&amp;D on fairness, interpretability and anomaly detection. Mentored junior engineers.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><h4>Data Scientist</h4><span class="dt">May 2016 – Aug 2019</span></div>
+<p class="org">KPMG <span>· Paris</span></p>
+<ul>
+<li>Analyzed large-scale financial, accounting and tax data in support of regulatory audits.</li>
+<li>Fraud detection and anomaly scoring on accounting ledgers; duplicate-payment detection.</li>
+<li>Process mining to reconstruct and audit business processes.</li>
+</ul>
+</div>
+  </div>
+  <div class="cv-side">
+  <h3 class="sub">Teaching</h3>
+<div class="job">
+<div class="jh"><h4>Adjunct Lecturer</h4><span class="dt">Sep 2022 – Present</span></div>
+<p class="org">École des Ponts ParisTech</p>
+<p>Algorithms &amp; Data Structures and Software Engineering Techniques, engineering cycle (MSc-level). Design and supervise AI/ML team projects.</p>
+</div>
+<div class="job">
+<div class="jh"><h4>Mentor</h4><span class="dt">Sep 2021 – Apr 2023</span></div>
+<p class="org">OpenClassrooms</p>
+<p>AI &amp; ML Engineer paths, in partnership with CentraleSupélec and Microsoft.</p>
+</div>
+<div class="job">
+<div class="jh"><h4>Instructor</h4><span class="dt">Mar 2020 – Mar 2021</span></div>
+<p class="org">Yotta Academy</p>
+<p>Machine Learning bootcamp.</p>
+</div>
+  <h3 class="sub">Education</h3>
+<div class="job">
+<div class="jh"><h4>Master's, Epistemology, Philosophy and History of Science and Technology</h4><span class="dt">2024 – 2027 (expected)</span></div>
+<p class="org">Université de Lorraine</p>
+<p>Focus: epistemology of AI, in particular what LLM evaluations actually establish.</p>
+</div>
+<div class="job">
+<div class="jh"><h4>Engineer's degree, Computer Science</h4><span class="dt">2016</span></div>
+<p class="org">Ensimag, Grenoble INP</p>
+<p>Double track with the MSc MoSIG (Université Grenoble Alpes), Advanced Information Systems and Software Engineering.</p>
+</div>
+  <h3 class="sub">Skills</h3>
+  <dl class="skills">
+  <dt>ML &amp; LLM</dt><dd>LLM applications (RAG, multi-agent systems, LangGraph), LLM evaluation, NLP, deep learning, calibration and uncertainty estimation, selective classification, anomaly detection, time-series forecasting</dd>
+  <dt>Engineering</dt><dd>Python, PyTorch, FastAPI, Docker, Kubernetes, CI/CD, Terraform, testing and code review</dd>
+  <dt>MLOps &amp; cloud</dt><dd>Azure ML, Azure AI Foundry, Azure AI Search, Databricks, AWS (SageMaker, Kinesis, Lambda)</dd>
+  </dl>
+  <h3 class="sub">Languages</h3>
+  <p class="langs">French (fluent) · English (proficient) · Arabic (fluent)</p>
+  </div>
   </div>
 </section>
   <div class="foot">
@@ -287,6 +433,16 @@ h1 .hl{color:var(--orange)}
   var a=m(h1,"S"),b=m(lk,"G"),top=y(h1)+a.cap,bot=y(lk)+parseFloat(getComputedStyle(lk).paddingTop||0)+b.base,base=y(img);
   var h=Math.round(bot-top);if(h<120)return show();img.style.marginTop=Math.round(top-base)+"px";img.style.height=h+"px";img.style.width=Math.round(h*.8)+"px";show();}
  (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);setTimeout(function(){show(1)},2500);addEventListener("resize",fit);if(document.fonts)document.fonts.addEventListener("loadingdone",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(h1.parentNode);
+})();</script>
+<script>(function(){
+ /* Tabs: current work (default) or resume; #resume opens the resume */
+ var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+ function show(t,push){tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+  if(push!==false)history.replaceState(null,'',t==='resume'?'#resume':location.pathname+location.search);}
+ tabs.forEach(function(b,i){b.onclick=function(){show(b.dataset.t)};b.onkeydown=function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n.dataset.t);}};});
+ document.querySelectorAll('[data-show]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.show);document.querySelector('.work').scrollIntoView({behavior:'smooth',block:'start'});};});
+ if(location.hash==='#resume')show('resume',false);
+ addEventListener('hashchange',function(){show(location.hash==='#resume'?'resume':'work',false)});
 })();</script>
 </body>
 </html>

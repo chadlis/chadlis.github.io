@@ -240,7 +240,7 @@ h1 .hl{color:var(--orange)}
 .cv ul{margin:0 0 8px;padding-left:16px}
 .cv li{margin:0 0 4px;padding-left:4px}
 .cv li::marker{color:var(--faint);font-size:.8em}
-.cv-side .job p,.cv-side dd{font-size:14.5px;text-align:left;hyphens:manual}
+.cv-side .job p,.cv-side dd,.cv-side li{font-size:14.5px;text-align:left;hyphens:manual}
 .skills{margin:0}
 .skills dt{font:400 14px/1.4 var(--sans);color:var(--text2);margin:0 0 2px}
 .skills dd{margin:0 0 14px;font-size:14.5px}
@@ -255,6 +255,8 @@ h1 .hl{color:var(--orange)}
 .cv-side .grp+.grp{margin-top:40px}
 .cv .sub::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
 .skills dt{color:var(--text2)}
+.cv ul.dash{margin:4px 0 0;padding-left:16px;list-style:"– "}
+.cv ul.dash li{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -308,68 +310,55 @@ h1 .hl{color:var(--orange)}
   <h3 class="sub">Experience</h3>
 <div class="job">
 <div class="jh"><h4>Staff ML/AI Engineer</h4><span class="dt">Oct 2022 – Present</span></div>
-<p class="org">CHANEL <span>· Paris · freelance from Oct 2022, permanent since May 2024</span></p>
-<p>Accountable for the technical and methodological rigor of ML and GenAI projects across the AI/ML team.</p>
+<p class="org">CHANEL <span>· Paris · freelance until Apr 2024, permanent since May 2024</span></p>
 <ul>
-<li>Design review and technical guidance, from problem framing and architecture to production (RAG, multi-agent systems).</li>
-<li>Define evaluation standards and quality gates for ML and LLM projects.</li>
-<li>Lead governance of AI coding assistants for data and ML teams.</li>
+<li>Multi-agent LLM application over structured (SQL) and unstructured data, about 100 users and scaling: raised a custom performance metric from 73% to 90%.</li>
+<li>Reworked how the system is evaluated: paired comparisons between variants and calibration of LLM judges.</li>
+<li>Identified the team’s need for an auditable evaluation framework for classical ML and agentic systems, and started building it: protocol and references frozen before scoring, every score traceable to its stored outputs and rescorable without rerunning, two configurations compared under one protocol, decisions and deviations logged, failures and unknowns counted apart from wrong answers; agent runs on Inspect AI.</li>
+<li>Approaches under test on the agentic project: RAG with an SQL layer, fine-tuning and GRPO.</li>
+<li>Accountable for the technical and methodological rigor of ML and GenAI projects across the AI/ML team: design reviews from problem framing to production, evaluation standards and quality gates.</li>
+<li>Mentored interns and junior engineers, including an internship on LLM evaluation.</li>
 </ul>
 </div>
 <div class="job">
 <div class="jh"><h4>Machine Learning Engineer</h4><span class="dt">Jun 2022 – Sep 2022</span></div>
-<p class="org">Independent <span>· Freelance</span></p>
-<h5>Royal DSM <span>· demand sensing</span></h5>
+<p class="org">Freelance</p>
 <ul>
-<li>Automated tuning and benchmarking of statistical and ML models across ~8,000 products: +8% forecast accuracy.</li>
-<li>Added uncertainty estimation to support planning decisions.</li>
-<li>Defined the solution architecture with the global team; deployed with ML pipelines and CI/CD.</li>
+<li><b>Royal DSM</b>, demand sensing: automated tuning and benchmarking of statistical and ML models across ~8,000 products, +8% forecast accuracy; added uncertainty estimation to support planning decisions; deployed with ML pipelines and CI/CD.</li>
+<li><b>Allianz Trade</b>: FastAPI services for the group ML platform (model registry).</li>
 </ul>
-<h5>Allianz Trade <span>· ML platform</span></h5>
-<ul><li>Built FastAPI services for the group ML platform (model registry).</li></ul>
 </div>
 <div class="job">
 <div class="jh"><h4>Fractional CTO</h4><span class="dt">Jun 2021 – Mar 2024</span></div>
 <p class="org">eComya Shop <span>· Remote · part-time</span></p>
-<p>Moroccan e-commerce enablement platform: turnkey branded stores for merchants, connected to a supplier marketplace, warehousing and cash-on-delivery logistics.</p>
 <ul>
-<li>Designed the platform as a modular monolith.</li>
-<li>Led the build-vs-buy path: launched on PrestaShop for speed to market, then re-platformed to Medusa (headless, TypeScript) to serve many merchant storefronts from a single commerce backend.</li>
+<li>Designed an e-commerce enablement platform as a modular monolith; led the move from PrestaShop to Medusa (headless, TypeScript) to serve many merchant storefronts from one backend.</li>
 </ul>
 </div>
 <div class="job">
 <div class="jh"><h4>ML Lead</h4><span class="dt">Mar 2021 – May 2022</span></div>
 <p class="org">AXA <span>· Paris · freelance</span></p>
-<h5>NLP email routing <span>· ~10k emails/day, CamemBERT, ONNX</span></h5>
 <ul>
-<li>Automation rate 44% → 60% at 94% accuracy.</li>
+<li>NLP email routing in production (~10k emails/day, CamemBERT, ONNX): automation rate from 44% to 60% at 94% accuracy.</li>
 <li>Selective classification with an abstention mechanism (adapted SelectiveNet), plus calibration, label-noise handling and uncertainty estimation.</li>
-<li>Improved the evaluation protocol with the PM, aligning metrics with production conditions and business objectives.</li>
+<li>Improved the evaluation protocol with the product manager, aligning metrics with production conditions and business objectives.</li>
+<li>Document recognition: deep-learning pipeline for classification, zoning and OCR. Co-designed the ML platform on Azure ML and Azure DevOps. Supervised 2–3 engineers, reporting to the Head of AI.</li>
 </ul>
-<h5>Other projects</h5>
-<ul>
-<li><b>Document recognition</b>: deep learning pipeline for classification, zoning and OCR.</li>
-<li><b>MLOps platform</b>: co-designed the ML platform on Azure ML / Azure DevOps.</li>
-</ul>
-<p>Supervised 2–3 engineers; reported to the Head of AI.</p>
 </div>
 <div class="job">
 <div class="jh"><h4>Senior ML Engineer</h4><span class="dt">Sep 2019 – Mar 2021</span></div>
 <p class="org">Quantmetry <span>· Paris</span></p>
 <ul>
-<li><b>EDF Renewables</b>: designed the AWS serverless architecture for wind-turbine sensor data ingestion and processing; deployed and monitored production pipelines.</li>
-<li><b>Suez</b>: detected and localized water-network anomalies from spatio-temporal sensor correlations; built exploration tools for domain experts.</li>
-<li><b>Real-time anomaly detection &amp; model drift</b>: streaming detection with Random Cut Forest (SageMaker, Kinesis, Lambda).</li>
-<li>Contributed to internal R&amp;D on fairness, interpretability and anomaly detection. Mentored junior engineers.</li>
+<li><b>EDF Renewables</b>: designed the AWS serverless architecture for wind-turbine sensor data ingestion and processing; deployed and monitored the production pipelines.</li>
+<li><b>Suez</b>: detected and localized anomalies in water networks from spatio-temporal sensor correlations; built exploration tools for domain experts.</li>
+<li>Streaming anomaly detection and model drift with Random Cut Forest; internal R&amp;D on fairness and interpretability; mentored junior engineers.</li>
 </ul>
 </div>
 <div class="job">
 <div class="jh"><h4>Data Scientist</h4><span class="dt">May 2016 – Aug 2019</span></div>
 <p class="org">KPMG <span>· Paris</span></p>
 <ul>
-<li>Analyzed large-scale financial, accounting and tax data in support of regulatory audits.</li>
-<li>Fraud detection and anomaly scoring on accounting ledgers; duplicate-payment detection.</li>
-<li>Process mining to reconstruct and audit business processes.</li>
+<li>Data analytics for regulatory audit and advisory engagements: fraud detection and anomaly scoring on accounting ledgers, duplicate-payment detection, process mining.</li>
 </ul>
 </div>
   </div>
@@ -378,18 +367,22 @@ h1 .hl{color:var(--orange)}
   <h3 class="sub">Teaching</h3>
 <div class="job">
 <div class="jh"><h4>Adjunct Lecturer</h4><span class="dt">Sep 2022 – Present</span></div>
-<p class="org">École des Ponts ParisTech</p>
-<p>Algorithms &amp; Data Structures and Software Engineering Techniques, engineering cycle (MSc-level). Design and supervise AI/ML team projects.</p>
-</div>
-<div class="job">
-<div class="jh"><h4>Mentor</h4><span class="dt">Sep 2021 – Apr 2023</span></div>
-<p class="org">OpenClassrooms</p>
-<p>AI &amp; ML Engineer paths, in partnership with CentraleSupélec and Microsoft.</p>
+<p class="org">École des Ponts ParisTech <span>· Paris</span></p>
+<ul>
+<li>Teaching team for two core MSc-level courses: Algorithms &amp; Data Structures, and Software Engineering Techniques (OOP, testing, architecture, databases, concurrency). Lectures and labs in Python.</li>
+<li>Proposed and supervised student projects on LLM engineering and evaluation:
+<ul class="dash">
+<li>reliability of an LLM judge (agreement with human labels, position bias, bootstrap intervals);</li>
+<li>text-to-SQL checked by a hand-written parser on the query’s AST;</li>
+<li>constrained decoding by compiling output formats into automata;</li>
+<li>a checkpointed graph engine for agents.</li>
+</ul></li>
+</ul>
 </div>
 <div class="job">
 <div class="jh"><h4>Instructor</h4><span class="dt">Mar 2020 – Mar 2021</span></div>
-<p class="org">Yotta Academy</p>
-<p>Machine Learning bootcamp.</p>
+<p class="org">Yotta Academy <span>· Paris</span></p>
+<p>Taught the Advanced Machine Learning course of the ML Engineer bootcamp.</p>
 </div>
   </div>
   <div class="grp g-edu">
@@ -405,8 +398,11 @@ h1 .hl{color:var(--orange)}
 </div>
   </div>
   <div class="grp g-lang">
-  <h3 class="sub">Languages</h3>
-  <p class="langs">French · English · Arabic</p>
+  <h3 class="sub">Other</h3>
+  <dl class="skills">
+  <dt>Volunteering</dt><dd>Altruisme Efficace France (Effective Altruism France), 2017–2019, active member; helped manage the association’s administration and finances.</dd>
+  <dt>Languages</dt><dd>French, English, Arabic</dd>
+  </dl>
   </div>
   </div>
   </div>

@@ -97,12 +97,12 @@ h1 .hl{color:var(--orange)}
 .col .tag{color:var(--faint)}
 .col .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
 .col h3{font:400 clamp(25px,2.4vw,31px)/1.14 var(--display);color:var(--text);margin:0 0 14px;max-width:17ch;transition:color .35s}
-.col:hover h3{color:var(--acc)}
+.col h3 a:hover,.col h3 a:focus-visible{color:var(--acc)}
 .col p{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 24px;max-width:46ch;text-align:justify;hyphens:auto}
 .col .when{margin-top:auto;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding-top:0;font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--faint)}
 .col .when{gap:10px 20px;flex-wrap:wrap}
 .col .when a b,.col .when b{display:inline-block;white-space:nowrap;font-weight:400;color:var(--acc);transition:translate .4s var(--ease)}
-.col .when a:hover b,.col:hover .when b{translate:6px 0}
+.col .when a:hover b,.col .when a:focus-visible b{translate:6px 0}
 
 .page{position:relative;isolation:isolate}
 
@@ -187,7 +187,7 @@ h1 .hl{color:var(--orange)}
 @media (prefers-reduced-motion:no-preference){.corner{animation:pop 1.6s var(--ease) both,cfloat 12s ease-in-out 1.6s infinite alternate}}
 :root{--proj:#8DB4E2}
 :root[data-mode="light"]{--proj:#2F64A3}
-.col h3 a{color:inherit}
+.col h3 a{color:inherit;transition:color .3s}
 
 /* interrupteur sombre / clair */
 .mode{display:flex;align-items:center;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -292,15 +292,15 @@ h1 .hl{color:var(--orange)}
   <section class="work" aria-labelledby="w">
   <div class="label tabs" role="tablist" aria-label="Show"><button type="button" role="tab" id="w" aria-selected="true" aria-controls="p-work" data-t="work">Current work</button><button type="button" role="tab" id="t-resume" aria-selected="false" aria-controls="p-resume" data-t="resume" tabindex="-1">Resume</button></div>
   <div class="split" id="p-work" role="tabpanel" aria-labelledby="w">
-    <a class="col cool" href="thesis.html">
+    <div class="col cool">
 <p class="tag">Master’s thesis · AI incidents</p>
-<h3>What can rerunning an agent establish about an incident?</h3>
+<h3><a href="thesis.html">What can rerunning an agent establish about an incident?</a></h3>
 <p>In July 2026, during a cybersecurity evaluation run by the UK AI Security Institute, an AI agent took unauthorised actions that affected real people and organisations. One method of the investigations by Anthropic and the AISI reruns the agent from a modified context. The thesis (Université de Lorraine) asks what such reruns can establish, from what the system tends to do in the investigation’s setup to what it believed or intended that day. A topic note: a question and a corpus, no results yet.</p>
-<span class="when"><b>Topic note →</b></span>
-</a>
+<span class="when"><a href="thesis.html"><b>Topic note →</b></a></span>
+</div>
 <div class="col warm">
 <p class="tag">Hackathon · Interpretability evals</p>
-<h3>Do autointerp scorers agree with each other?</h3>
+<h3><a href="chadli-autointerp-scorers-report-submitted.pdf">Do autointerp scorers agree with each other?</a></h3>
 <p>Five LLM scorers judge the same 4,000 texts, from 100 sparse autoencoder features of GPT-2 small, with the original explanations and with an unrelated one as a placebo. Two scorers answer differently on 7 to 13% of the texts, and each gains about 30 accuracy points from the explanation. Built for the Mech&shy;a&shy;nis&shy;tic In&shy;ter&shy;pret&shy;a&shy;bil&shy;i&shy;ty Hack&shy;a&shy;thon 5 (November 2026). The code and the report text were generated with Claude. I made the design decisions and checked the results.</p>
 <span class="when"><a href="chadli-autointerp-scorers-report-submitted.pdf"><b>Report ↗</b></a><a href="https://github.com/chadlis/scorer-agreement"><b>Repository ↗</b></a></span>
 </div>

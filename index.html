@@ -257,6 +257,8 @@ h1 .hl{color:var(--orange)}
 .skills dt{color:var(--text2)}
 .cv ul.dash{margin:4px 0 0;padding-left:16px;list-style:"– "}
 .cv ul.dash li{margin-bottom:2px}
+:root{--violet:#C08BD6}:root[data-mode="light"]{--violet:#7E4A9E}
+.g-side{--acc:var(--violet);margin-top:40px}
 </style>
 </head>
 <body>
@@ -312,7 +314,7 @@ h1 .hl{color:var(--orange)}
 <div class="jh"><h4>Staff ML/AI Engineer</h4><span class="dt">Oct 2022 – Present</span></div>
 <p class="org">CHANEL <span>· Paris · freelance until Apr 2024, permanent since May 2024</span></p>
 <ul>
-<li>Multi-agent LLM application over structured (SQL) and unstructured data, about 100 users and scaling: raised a custom performance metric from 73% to 90%.</li>
+<li>Multi-agent LLM application over structured (SQL) and unstructured data, about 100 users and scaling: raised answer correctness, judged against a reference set built by domain experts, from 73% to 90%.</li>
 <li>Reworked how the system is evaluated: paired comparisons between variants and calibration of LLM judges.</li>
 <li>Identified the team’s need for an auditable evaluation framework for classical ML and agentic systems, and started building it: protocol and references frozen before scoring, every score traceable to its stored outputs and rescorable without rerunning, two configurations compared under one protocol, decisions and deviations logged, failures and unknowns counted apart from wrong answers; agent runs on Inspect AI.</li>
 <li>Approaches under test on the agentic project: RAG with an SQL layer, fine-tuning and GRPO.</li>
@@ -326,13 +328,6 @@ h1 .hl{color:var(--orange)}
 <ul>
 <li><b>Royal DSM</b>, demand sensing: automated tuning and benchmarking of statistical and ML models across ~8,000 products, +8% forecast accuracy; added uncertainty estimation to support planning decisions; deployed with ML pipelines and CI/CD.</li>
 <li><b>Allianz Trade</b>: FastAPI services for the group ML platform (model registry).</li>
-</ul>
-</div>
-<div class="job">
-<div class="jh"><h4>Fractional CTO</h4><span class="dt">Jun 2021 – Mar 2024</span></div>
-<p class="org">eComya Shop <span>· Remote · part-time</span></p>
-<ul>
-<li>Designed an e-commerce enablement platform as a modular monolith; led the move from PrestaShop to Medusa (headless, TypeScript) to serve many merchant storefronts from one backend.</li>
 </ul>
 </div>
 <div class="job">
@@ -361,6 +356,16 @@ h1 .hl{color:var(--orange)}
 <li>Data analytics for regulatory audit and advisory engagements: fraud detection and anomaly scoring on accounting ledgers, duplicate-payment detection, process mining.</li>
 </ul>
 </div>
+  <div class="grp g-side">
+  <h3 class="sub">Side venture</h3>
+<div class="job">
+<div class="jh"><h4>Fractional CTO</h4><span class="dt">Jun 2021 – Mar 2024</span></div>
+<p class="org">eComya Shop <span>· Remote · part-time</span></p>
+<ul>
+<li>Designed an e-commerce enablement platform as a modular monolith; led the move from PrestaShop to Medusa (headless, TypeScript) to serve many merchant storefronts from one backend.</li>
+</ul>
+</div>
+  </div>
   </div>
   <div class="cv-side">
   <div class="grp g-teach">

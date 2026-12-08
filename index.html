@@ -86,7 +86,7 @@ h1 .hl{color:var(--orange)}
 .split:focus-visible,.cv:focus-visible{outline:none}
 
 /* ---------- current work: three cards sharing rows (tag, title, text, links) ---------- */
-.split{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 1fr auto;gap:0 clamp(28px,3.6vw,56px)}
+.split{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:auto auto 1fr auto;gap:0 clamp(28px,3.6vw,56px)}
 .col{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;min-height:0;--acc:var(--proj)}
 .col.cool{--acc:var(--magenta)}
 .col.gold{--acc:var(--champagne)}
@@ -271,16 +271,6 @@ h1 .hl{color:var(--orange)}
 <p class="aside">Built for the Mech&shy;a&shy;nis&shy;tic In&shy;ter&shy;pret&shy;a&shy;bil&shy;i&shy;ty Hack&shy;a&shy;thon 5 (November 2026). Code and report were drafted with Claude under my direction. I designed the study, froze the plan before the first scorer call and checked the results.</p>
 </div>
 <span class="when"><a href="chadli-autointerp-scorers-report-extended.pdf"><b>Report ↗</b></a><a href="https://github.com/chadlis/scorer-agreement"><b>Repository ↗</b></a></span>
-</div>
-    
-<div class="col gold">
-<p class="tag">Benchmark audit · Early stage</p>
-<h2><a href="https://github.com/chadlis/ifeval-verdict-audit">Does an IFEval verdict say what the instruction asks?</a></h2>
-<div class="body">
-<p>A small check of one IFEval instruction family, “finish your response with this exact phrase”. So far: 15 hand-written responses, with the verdict I expected written down first, run through the official checker in strict and loose modes, and a check of the 26 real items of the family.</p>
-<p class="aside">No conclusions yet.</p>
-</div>
-<span class="when"><a href="https://github.com/chadlis/ifeval-verdict-audit"><b>Repository ↗</b></a></span>
 </div>
 
   </div>
